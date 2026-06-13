@@ -1,8 +1,10 @@
 package org.lasalle.uniaccess.controller;
 
 import java.sql.*;
+import java.time.Year;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Random;
 import org.lasalle.uniaccess.connection.ConnectionMysql;
 import org.lasalle.uniaccess.model.Alumno;
 
@@ -66,7 +68,17 @@ public class ControllerAlumno {
         return a;
     }
 
+    private String generarMatricula() {
+        int anio = Year.now().getValue();
+        int sufijo = 10000 + new Random().nextInt(90000);
+        return "A" + anio + sufijo;
+    }
+
     public Alumno save(Alumno a) throws SQLException {
+        if (a.getMatricula() == null || a.getMatricula().isBlank()) {
+            a.setMatricula(generarMatricula());
+        }
+
         String sql = "INSERT INTO alumnos (nombre, apellido_paterno, apellido_materno, matricula, correo, telefono, semestre, id_carrera, fecha_ingreso, estatus) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
         ConnectionMysql connMysql = new ConnectionMysql();
         Connection conn = connMysql.open();

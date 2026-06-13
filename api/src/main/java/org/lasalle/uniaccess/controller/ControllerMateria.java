@@ -8,6 +8,20 @@ import org.lasalle.uniaccess.model.Materia;
 
 public class ControllerMateria {
 
+    private Materia mapRow(ResultSet rs) throws SQLException {
+        Materia m = new Materia();
+        m.setIdMateria(rs.getInt("id_materia"));
+        m.setNombre(rs.getString("nombre"));
+        m.setClave(rs.getString("clave"));
+        m.setCreditos(rs.getInt("creditos"));
+        m.setSemestre(rs.getInt("semestre"));
+        m.setIdCarrera(rs.getInt("id_carrera"));
+        m.setIdProfesor(rs.getInt("id_profesor"));
+        m.setDiaSemana(rs.getString("dia_semana"));
+        m.setHora(rs.getString("hora"));
+        return m;
+    }
+
     public List<Materia> getAll() throws SQLException {
         String sql = "SELECT * FROM materias";
         ConnectionMysql connMysql = new ConnectionMysql();
@@ -17,15 +31,7 @@ public class ControllerMateria {
 
         List<Materia> lista = new ArrayList<>();
         while (rs.next()) {
-            Materia m = new Materia();
-            m.setIdMateria(rs.getInt("id_materia"));
-            m.setNombre(rs.getString("nombre"));
-            m.setClave(rs.getString("clave"));
-            m.setCreditos(rs.getInt("creditos"));
-            m.setSemestre(rs.getInt("semestre"));
-            m.setIdCarrera(rs.getInt("id_carrera"));
-            m.setIdProfesor(rs.getInt("id_profesor"));
-            lista.add(m);
+            lista.add(mapRow(rs));
         }
         rs.close();
         pstm.close();
@@ -43,14 +49,7 @@ public class ControllerMateria {
 
         Materia m = null;
         if (rs.next()) {
-            m = new Materia();
-            m.setIdMateria(rs.getInt("id_materia"));
-            m.setNombre(rs.getString("nombre"));
-            m.setClave(rs.getString("clave"));
-            m.setCreditos(rs.getInt("creditos"));
-            m.setSemestre(rs.getInt("semestre"));
-            m.setIdCarrera(rs.getInt("id_carrera"));
-            m.setIdProfesor(rs.getInt("id_profesor"));
+            m = mapRow(rs);
         }
         rs.close();
         pstm.close();
@@ -59,7 +58,7 @@ public class ControllerMateria {
     }
 
     public Materia save(Materia m) throws SQLException {
-        String sql = "INSERT INTO materias (nombre, clave, creditos, semestre, id_carrera, id_profesor) VALUES (?, ?, ?, ?, ?, ?)";
+        String sql = "INSERT INTO materias (nombre, clave, creditos, semestre, id_carrera, id_profesor, dia_semana, hora) VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
         ConnectionMysql connMysql = new ConnectionMysql();
         Connection conn = connMysql.open();
         PreparedStatement pstm = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS);
@@ -70,6 +69,8 @@ public class ControllerMateria {
         pstm.setInt(4, m.getSemestre());
         pstm.setInt(5, m.getIdCarrera());
         pstm.setInt(6, m.getIdProfesor());
+        pstm.setString(7, m.getDiaSemana());
+        pstm.setString(8, m.getHora());
         pstm.executeUpdate();
 
         ResultSet rs = pstm.getGeneratedKeys();
@@ -83,7 +84,7 @@ public class ControllerMateria {
     }
 
     public Materia update(Materia m) throws SQLException {
-        String sql = "UPDATE materias SET nombre=?, clave=?, creditos=?, semestre=?, id_carrera=?, id_profesor=? WHERE id_materia=?";
+        String sql = "UPDATE materias SET nombre=?, clave=?, creditos=?, semestre=?, id_carrera=?, id_profesor=?, dia_semana=?, hora=? WHERE id_materia=?";
         ConnectionMysql connMysql = new ConnectionMysql();
         Connection conn = connMysql.open();
         PreparedStatement pstm = conn.prepareStatement(sql);
@@ -94,7 +95,9 @@ public class ControllerMateria {
         pstm.setInt(4, m.getSemestre());
         pstm.setInt(5, m.getIdCarrera());
         pstm.setInt(6, m.getIdProfesor());
-        pstm.setInt(7, m.getIdMateria());
+        pstm.setString(7, m.getDiaSemana());
+        pstm.setString(8, m.getHora());
+        pstm.setInt(9, m.getIdMateria());
         pstm.executeUpdate();
 
         pstm.close();
