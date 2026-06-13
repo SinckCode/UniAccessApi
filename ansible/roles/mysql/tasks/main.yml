@@ -1,0 +1,31 @@
+- name: Create MySQL data directory
+  file:
+    path: /containers/mysql/data
+    state: directory
+    mode: '0755'
+
+- name: Create MySQL init directory
+  file:
+    path: /containers/mysql/init
+    state: directory
+    mode: '0755'
+
+- name: Copy init.sql script
+  copy:
+    src: init.sql
+    dest: /containers/mysql/init/init.sql
+
+- name: Place Docker Compose template
+  template:
+    src: docker-compose.yml.j2
+    dest: /containers/mysql/docker-compose.yml
+
+- name: Place .env template
+  template:
+    src: .env.j2
+    dest: /containers/mysql/.env
+
+- name: Start MySQL container
+  community.docker.docker_compose_v2:
+    project_src: /containers/mysql
+    state: present

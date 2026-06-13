@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mkdir -p \"E:/Universidad/SEMESTRE6/GEO_REFERENCIADOS/PARCIAL3/612-IncidentAPI-Infrastructure/api/src/main/java/org/lasalle/uniaccess/connection\")",
+      "Bash(mkdir -p \"E:/Universidad/SEMESTRE6/GEO_REFERENCIADOS/PARCIAL3/612-IncidentAPI-Infrastructure/api/src/main/java/org/lasalle/uniaccess/model\")",
+      "Bash(mkdir -p \"E:/Universidad/SEMESTRE6/GEO_REFERENCIADOS/PARCIAL3/612-IncidentAPI-Infrastructure/api/src/main/java/org/lasalle/uniaccess/controller\")",
+      "Bash(mkdir -p \"E:/Universidad/SEMESTRE6/GEO_REFERENCIADOS/PARCIAL3/612-IncidentAPI-Infrastructure/api/src/main/java/org/lasalle/uniaccess/rest\")",
+      "Bash(mkdir -p \"E:/Universidad/SEMESTRE6/GEO_REFERENCIADOS/PARCIAL3/612-IncidentAPI-Infrastructure/api/src/main/webapp/WEB-INF\")",
+      "Bash(ssh-keygen:*)",
+      "Bash(terraform init:*)",
+      "Bash(terraform apply:*)",
+      "Bash(ssh:*)",
+      "Bash(ansible-playbook deploy.yml -i inventory/hosts.ini)",
+      "Bash(where ansible-playbook:*)",
+      "Bash(pip show:*)",
+      "Bash(wsl:*)",
+      "Bash(curl:*)",
+      "Bash(terraform destroy:*)"
+    ]
+  }
+}

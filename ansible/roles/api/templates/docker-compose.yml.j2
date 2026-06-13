@@ -1,0 +1,15 @@
+services:
+  api:
+    image: {{ api_image }}
+    container_name: UniAccessAPI
+    restart: always
+    env_file:
+      - .env
+    networks:
+      - {{ shared_docker_network }}
+    ports:
+      - "8080:8080"
+
+networks:
+  {{ shared_docker_network }}:
+    external: true

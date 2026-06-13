@@ -1,0 +1,26 @@
+# Terraform
+terraform/.terraform/
+terraform/*.tfstate
+terraform/*.tfstate.backup
+terraform/.terraform.lock.hcl
+terraform/keys/
+terraform/terraform.tfvars
+
+# Ansible secrets
+ansible/variables/secrets.yml
+ansible/inventory/hosts.ini
+
+# Java / Maven
+api/target/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# PDFs (no subir al repo)
+*.pdf

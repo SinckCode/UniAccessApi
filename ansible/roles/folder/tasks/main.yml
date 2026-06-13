@@ -1,0 +1,20 @@
+- name: Create /containers folder
+  file:
+    path: /containers
+    state: directory
+    mode: '0755'
+    recurse: yes
+
+- name: Create /containers/mysql
+  file:
+    path: /containers/mysql
+    state: directory
+    mode: '0755'
+    recurse: yes
+
+- name: Create /containers/api
+  file:
+    path: /containers/api
+    state: directory
+    mode: '0755'
+    recurse: yes

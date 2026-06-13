@@ -1,0 +1,6 @@
+mysql_db: "uniaccessdb"
+mysql_user: "uniaccess"
+mysql_root_password: "{{ vault_mysql_root_password }}"
+mysql_password: "{{ vault_mysql_password }}"
+shared_docker_network: "api-network"
+api_image: "uniaccess-api:latest"
